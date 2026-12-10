@@ -31,8 +31,8 @@ kbd{font:500 10.5px/1 var(--mono);color:var(--dim);border:1px solid var(--line2)
 .hleft{display:flex;align-items:center;gap:4px;min-width:0}
 .logo{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px 0 4px;border-radius:var(--r2);font-weight:600;font-size:14px;letter-spacing:-.01em;transition:background .15s}
 .logo:hover{background:var(--hover)} .logo-c{color:var(--dim)} .logo-c .ico{width:12px;height:12px}
-.logo-mark{width:24px;height:24px;flex:none;display:block;color:var(--text)}
-.logo-t{font:650 14px/1 var(--font);letter-spacing:-.035em}
+.logo-mark{width:auto;height:15px;flex:none;display:block;color:var(--text)}
+.logo-t{font:400 14px/1 var(--font);letter-spacing:-.035em;opacity:.55;margin-left:-4px}
 .crumb{color:var(--line3);margin:0 2px}
 .projname{background:transparent;border:1px solid transparent;border-radius:var(--r3);height:30px;padding:0 8px;width:180px;color:var(--muted);font-weight:500;transition:border-color .15s,color .15s,background .15s;text-overflow:ellipsis}
 .projname:hover{color:var(--text);background:var(--hover)} .projname:focus{color:var(--text);border-color:var(--line2);background:var(--panel2)}
@@ -272,4 +272,8 @@ kbd{font:500 10.5px/1 var(--mono);color:var(--dim);border:1px solid var(--line2)
 /* ---------- responsive ---------- */
 @media (max-width:1180px){ .work{grid-template-columns:232px 1fr 280px} .projname{width:120px} .hright #keysBtn,.hright #tourBtn{display:none} }
 @media (max-width:900px){ .work{grid-template-columns:1fr;grid-template-rows:1fr auto} #left{display:none} #right{max-height:42vh;border-left:0;border-top:1px solid var(--line)} .crumb,.projname,#projectsBtn,#saveBtn,.logo-t{display:none} .floatbar .fb span:not(.ico){display:none} }
+/* Phones: the header has to fit 320 to 600px, so it keeps the logo menu, the tabs, undo and Export, and drops the rest */
+@media (max-width:600px){ .hdr{grid-template-columns:auto 1fr auto;gap:8px;padding:0 8px} .tabs{justify-self:center} .tab{padding:0 10px} .logo{gap:5px;padding:0 4px 0 2px} .logo-mark{height:13px} .hright #resetBtn,.hright #cleanBtn,.hright #themeBtn,.hright .hsep{display:none} #exportBtn{padding:0 10px;gap:6px} }
+@media (max-width:419px){ .hright #redoBtn{display:none} }
+@media (max-width:359px){ .logo-c{display:none} .tab{padding:0 8px} .hdr{gap:6px;padding:0 6px} }
 @media (prefers-reduced-motion:reduce){ @keyframes pop{from{opacity:0}} @keyframes toastIn{from{opacity:0}} *,*:before,*:after{transition-property:opacity,color,background-color,border-color,box-shadow!important} .btn:active,.iconbtn:active,.tab:active,.chip:active,.fxcard:active .th,.segc button:active,.floatbar .fb:active,.addrow:active,.quick button:active,.morebtn:active,.seg button:active{transform:none!important} .ctl.range .knob{transform:none!important} }
