@@ -271,5 +271,5 @@ kbd{font:500 10.5px/1 var(--mono);color:var(--dim);border:1px solid var(--line2)
 
 /* ---------- responsive ---------- */
 @media (max-width:1180px){ .work{grid-template-columns:232px 1fr 280px} .projname{width:120px} .hright #keysBtn,.hright #tourBtn{display:none} }
-@media (max-width:900px){ .work{grid-template-columns:1fr;grid-template-rows:1fr auto} #left{display:none} #right{max-height:42vh;border-left:0;border-top:1px solid var(--line)} .crumb,.projname,#projectsBtn,#saveBtn{display:none} .floatbar .fb span:not(.ico){display:none} }
+@media (max-width:900px){ .work{grid-template-columns:1fr;grid-template-rows:1fr auto} #left{display:none} #right{max-height:42vh;border-left:0;border-top:1px solid var(--line)} .crumb,.projname,#projectsBtn,#saveBtn,.logo-t{display:none} .floatbar .fb span:not(.ico){display:none} }
 @media (prefers-reduced-motion:reduce){ @keyframes pop{from{opacity:0}} @keyframes toastIn{from{opacity:0}} *,*:before,*:after{transition-property:opacity,color,background-color,border-color,box-shadow!important} .btn:active,.iconbtn:active,.tab:active,.chip:active,.fxcard:active .th,.segc button:active,.floatbar .fb:active,.addrow:active,.quick button:active,.morebtn:active,.seg button:active{transform:none!important} .ctl.range .knob{transform:none!important} }
