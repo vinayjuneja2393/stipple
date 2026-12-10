@@ -1,0 +1,7 @@
+dist/
+node_modules/
+.vercel/
+test/*.png
+test/*.mp4
+test/*.webm
+.DS_Store

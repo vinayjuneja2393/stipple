@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23000'/%3E%3Crect x='7' y='8' width='18' height='4' rx='2' fill='%23ff1d67'/%3E%3Crect x='7' y='14' width='18' height='4' rx='2' fill='%234040ee'/%3E%3Crect x='7' y='20' width='12' height='4' rx='2' fill='%23febb22'/%3E%3C/svg%3E">
+<title>Stipple – image &amp; video effects · 1655/Lab-06</title>
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Stipple – image &amp; video effects">
+<meta property="og:description" content="Stipple, an AI Lab tool from 1655 Studio: 204 real-time effects for photos and video. Dither, halftone, ASCII, glitch, blur, light and more. Free, in your browser.">
+<meta name="description" content="Stipple, an AI Lab tool from 1655 Studio: 204 real-time WebGL effects for images and video. Dither, halftone, ASCII, pixel, glitch, blur, light and more. Stack up to five, wire them in a graph, export PNG, JPG, WebP, MP4 or WebM.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Space+Mono&family=Fraunces:wght@500&family=Noto+Sans+JP:wght@500&family=Anton&family=Bebas+Neue&family=Caveat&family=Pacifico&family=Playfair+Display:wght@600&family=Space+Grotesk:wght@500;700&family=Syne:wght@700&family=Orbitron:wght@600&family=Press+Start+2P&family=Bricolage+Grotesque:wght@600&display=swap" rel="stylesheet">
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="hdr">
+    <div class="hleft">
+      <button class="logo" id="menuBtn" title="Stipple, an AI Lab tool from 1655 Studio" aria-label="Menu"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor" opacity=".08"/><rect x="7" y="8" width="18" height="4" rx="2" fill="#ff1d67"/><rect x="7" y="14" width="18" height="4" rx="2" fill="#4040ee"/><rect x="7" y="20" width="12" height="4" rx="2" fill="#febb22"/></svg><span class="logo-t">1655/Lab-06</span><span data-i="chev" class="logo-c"></span></button>
+      <span class="crumb">/</span>
+      <input class="projname" id="projName" value="Untitled project" spellcheck="false" aria-label="Project name">
+      <button class="iconbtn" id="saveBtn" title="Save project (⌘S)" aria-label="Save project"><span data-i="save"></span></button>
+      <button class="iconbtn" id="projectsBtn" title="Projects" aria-label="Projects"><span data-i="folder"></span></button>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Workspace">
+      <button class="tab on" data-tab="stack" role="tab">Stack</button>
+      <button class="tab" data-tab="graph" role="tab">Graph</button>
+    </nav>
+    <div class="hright">
+      <button class="iconbtn" id="undoBtn" title="Undo (⌘Z)" aria-label="Undo"><span data-i="undo"></span></button>
+      <button class="iconbtn" id="redoBtn" title="Redo (⇧⌘Z)" aria-label="Redo"><span data-i="redo"></span></button>
+      <button class="iconbtn" id="resetBtn" title="Clear all effects" aria-label="Clear all effects"><span data-i="reset"></span></button>
+      <div class="hsep"></div>
+      <button class="iconbtn" id="cleanBtn" title="Clean preview (H)" aria-label="Clean preview"><span data-i="eye"></span></button>
+      <button class="iconbtn" id="themeBtn" title="Light / dark" aria-label="Toggle theme"><span data-i="sun"></span></button>
+      <button class="iconbtn" id="keysBtn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><span data-i="kbd"></span></button>
+      <button class="iconbtn" id="tourBtn" title="Take the tour" aria-label="Take the tour"><span data-i="help"></span></button>
+      <button class="btn primary" id="exportBtn"><span data-i="download"></span>Export</button>
+    </div>
+  </header>
+  <main class="work" id="work">
+    <!-- LEFT: effects library -->
+    <aside class="side" id="left" aria-label="Effects library">
+      <div class="search"><span data-i="search"></span><input id="fxSearch" placeholder="Search effects" autocomplete="off" aria-label="Search effects"><kbd>/</kbd></div>
+      <div class="chips" id="chips" role="tablist" aria-label="Effect categories"></div>
+      <div class="fxlist" id="fxList"></div>
+    </aside>
+    <!-- CENTER: stage -->
+    <section class="stage" id="stage">
+      <div class="viewport" id="viewport">
+        <div class="canvas-wrap" id="canvasWrap"><canvas id="view"></canvas><div class="overlay" id="overlay"></div></div>
+        <div class="vtools"><button class="iconbtn" id="cropBtn" title="Crop and placement" aria-label="Crop and placement"><span data-i="crop"></span></button><button class="iconbtn" id="compareBtn" title="Compare (C)" aria-label="Compare (C)"><span data-i="compare"></span></button></div>
+        <div class="floatbar" id="floatbar">
+          <button class="fb add" id="addBtn"><span data-i="plus"></span>Add<span data-i="chevUp"></span></button>
+          <div class="sep"></div>
+          <button class="fb" id="textTool" title="Text" aria-label="Text"><span data-i="text"></span></button>
+          <button class="fb" id="shapeTool" title="Shape" aria-label="Shape"><span data-i="shape"></span></button>
+          <button class="fb" id="maskTool" title="Mask" aria-label="Mask"><span data-i="mask"></span></button>
+          <button class="fb" id="adjustTool" title="Layers & adjustments" aria-label="Layers & adjustments"><span data-i="layers"></span></button>
+          <div class="sep"></div>
+          <button class="fb" id="shuffleBtn" title="Random background (B)" aria-label="Random background (B)"><span data-i="shuffle"></span>Shuffle</button>
+          <button class="fb" id="remixBtn" title="Random effect stack (R)" aria-label="Random effect stack (R)"><span data-i="dice"></span>Remix</button>
+        </div>
+        <div class="vidbar hidden" id="vidbar">
+          <button class="iconbtn" id="playBtn" style="color:#fff"><span data-i="pause"></span></button>
+          <span id="tCur">0:00</span><input type="range" id="scrub" min="0" max="1000" value="0"><span id="tDur">0:00</span>
+          <select id="speedSel"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+          <button class="iconbtn" id="muteBtn" style="color:#fff"><span data-i="mute"></span></button>
+        </div>
+        <div class="dropzone" id="dropzone">Drop an image or video</div>
+      </div>
+      <div class="strip"><div class="thumbs" id="strip"></div><button class="btn sm" id="viewAllBtn">View all</button></div>
+    </section>
+    <!-- RIGHT: inspector -->
+    <aside class="side" id="right" aria-label="Inspector">
+      <div class="rp" id="rp"></div>
+    </aside>
+    <!-- GRAPH -->
+    <section class="graph hidden" id="graph">
+      <div class="gtool"><button class="btn ghost sm" id="gAdd"><span data-i="node"></span>Add node</button><button class="btn ghost sm" id="gBg"><span data-i="image"></span>Backgrounds</button><button class="btn ghost sm" id="gUpload"><span data-i="upload"></span>Upload</button><button class="btn ghost sm" id="gFit"><span data-i="fit"></span>Fit</button><button class="btn ghost sm" id="gTidy"><span data-i="tidy"></span>Tidy</button><button class="btn ghost sm" id="gFrom">From Stack</button><button class="btn ghost sm" id="gTo">To Stack</button><span class="zoom" id="gZoom">100%</span></div>
+      <div class="gproj"><span id="gProjName" style="font-weight:600">Untitled project</span><button class="btn ghost sm" id="gSave"><span data-i="save"></span>Save project</button></div>
+      <div class="gworld" id="gworld"><svg class="gwires" id="gwires" width="1" height="1"></svg></div>
+      <div class="ghint">Drag ● to connect · double-click to add · drag a wire into empty space to add there · Del deletes · ⌘D duplicates · F fits</div>
+    </section>
+  </main>
+</div>
+<input type="file" id="fileIn" accept="image/*,video/*" hidden>
+<input type="file" id="imgIn" accept="image/*" hidden>
+<script>/*__JS__*/</script>
+</body>
+</html>

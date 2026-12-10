@@ -1,0 +1,38 @@
+<!doctype html><html><body style="margin:0;background:#111;color:#eee;font:11px monospace">
+<div id="out"></div>
+<script src="../src/js/glsl.js"></script><script src="../src/js/engine.js"></script><script src="../src/js/fx.js"></script>
+<script>
+const FILES = (new URLSearchParams(location.search).get('files')||'basic').split(',');
+const loadScript = s => new Promise((res, rej) => { const e = document.createElement('script'); e.src = s; e.onload = res; e.onerror = rej; document.body.appendChild(e); });
+(async () => {
+  for (const f of FILES) await loadScript('../src/js/effects/' + f + '.js');
+  const img = new Image(); img.src = new URLSearchParams(location.search).get('img') || '../../samples/use/00-Portrait.jpg';
+  await img.decode();
+  const W = +(new URLSearchParams(location.search).get('w')||320), H = Math.round(W*0.666);
+  const cv = document.createElement('canvas');
+  const eng = new Engine(cv, { preserve: true });
+  eng.uploadSource(img); eng.resize(W, H);
+  const only = new URLSearchParams(location.search).get('only');
+  const list = FX.list.filter(f => !only || only.split(',').includes(f.id));
+  const cols = 6, sheet = document.createElement('canvas');
+  sheet.width = cols * W; sheet.height = Math.ceil(list.length / cols) * (H + 14);
+  const sx = sheet.getContext('2d'); sx.fillStyle = '#111'; sx.fillRect(0, 0, sheet.width, sheet.height);
+  const report = [];
+  eng.timeOverride = 1.3;
+  list.forEach((fx, i) => {
+    const t0 = performance.now();
+    const controls = { ...fx.defaults };
+    eng.render([{ fx, controls, clock: 1.0 }], {});
+    eng.render([{ fx, controls, clock: 1.0 }], {});
+    const px = eng.readPixels();
+    let sum = 0, nan = 0; for (let j = 0; j < px.length; j += 4 * 97) { sum += px[j] + px[j + 1] + px[j + 2]; }
+    const x = (i % cols) * W, y = Math.floor(i / cols) * (H + 14);
+    sx.drawImage(cv, x, y, W, H);
+    sx.fillStyle = eng.broken.has(fx.id) ? '#f55' : '#ddd'; sx.font = '11px monospace'; sx.fillText(fx.id, x + 3, y + H + 11);
+    report.push({ id: fx.id, ok: !eng.broken.has(fx.id), err: eng.errors[fx.id] || null, ms: Math.round(performance.now() - t0), mean: Math.round(sum / (px.length / (4 * 97)) / 3) });
+  });
+  window.__report = report;
+  window.__sheet = sheet.toDataURL('image/png');
+  document.getElementById('out').textContent = 'done';
+})().catch(e => { window.__report = [{ fatal: String(e && e.stack || e) }]; });
+</script></body></html>
